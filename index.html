@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARSO Botswana 2026 Programme</title>
+<style>
+:root{color-scheme:light;--g:#217a3c}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111;font:16px/1.4 system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:8px 6px 30px}
+img{display:block;width:100%;height:auto}
+.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 6px}
+.nav a{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:10px 12px;border-radius:10px;background:var(--g);color:#fff;text-decoration:none;font-weight:600;line-height:1.25}
+.nav a span{font-weight:400;font-size:14px;opacity:.9}
+.nav a.on{background:#0b5fb0}
+.nav a:focus-visible{outline:3px solid #0b5fb0;outline-offset:2px}
+.home{grid-column:1/-1;background:#fff!important;color:var(--g)!important;border:2px solid var(--g);min-height:48px!important;align-items:center}
+h2{margin:14px 6px 8px;font-size:18px;color:var(--g)}
+@media(min-width:640px){.nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+  <div id="top"></div>
+  <nav class="nav" id="nav"></nav>
+  <div id="view"></div>
+  <img src="sponsors.jpg" alt="Our Sponsors" loading="lazy" style="margin-top:16px">
+</main>
+<script>
+{
+const days=[
+ {id:'mon',d:'Monday 7 Dec',s:'Opening & Council Training'},
+ {id:'tue',d:'Tuesday 8 Dec',s:'Champions & Council Meeting'},
+ {id:'wed',d:'Wednesday 9 Dec',s:'Council Meeting & Dinner'},
+ {id:'thu',d:'Thursday 10 Dec',s:'Departure'}];
+const nav=document.getElementById('nav'),view=document.getElementById('view'),top=document.getElementById('top');
+function show(){
+  const id=location.hash.slice(1),d=days.find(x=>x.id===id);
+  let h=days.map(x=>`<a href="#${x.id}" class="${x.id===id?'on':''}">${x.d}<span>${x.s}</span></a>`).join('');
+  if(d){
+    h=`<a href="#" class="home">← Back to overview</a>`+h;
+    top.innerHTML='';
+    view.innerHTML=`<img src="${d.id}.jpg" alt="${d.d} programme">`;
+    nav.innerHTML=h;
+    window.scrollTo(0,0);
+  }else{
+    top.innerHTML=`<img src="home.jpg" alt="Programme overview and Sunday arrivals"><h2>Daily programme</h2>`;
+    view.innerHTML='';
+    nav.innerHTML=h;
+  }
+}
+addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
